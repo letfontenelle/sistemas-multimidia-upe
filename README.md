@@ -62,6 +62,8 @@ O teste na versão arm64 extraída do ZIP conferiu a pausa, o reinício e a expi
 
 - [Relatório completo em PDF](docs/Relatorio-Gelo-de-Feira.pdf)
 - [Slides em PDF](docs/Slides-Gelo-de-Feira.pdf)
+- [Roteiro de fala por slide, para imprimir (PDF)](docs/Roteiro-de-Fala-Gelo-de-Feira.pdf) e [versão editável (Markdown)](docs/Roteiro-de-Fala-Gelo-de-Feira.md)
+- [Jogo para Mac com Apple Silicon (ZIP)](docs/entrega/Gelo-de-Feira-Porto-macOS.zip) e [vídeo da chegada ao cais (MP4)](docs/entrega/Chegada-ao-cais.mp4)
 - [ONU Brasil — ODS 7](https://brasil.un.org/pt-br/sdgs/7)
 - [EPE — Anuário Estatístico de Energia Elétrica 2026](https://dashboard.epe.gov.br/apps/anuario-livro/livro/pt/destaques.html)
 
@@ -74,7 +76,7 @@ O teste na versão arm64 extraída do ZIP conferiu a pausa, o reinício e a expi
 | 4:00–5:30 | 6–7 | Mostrar as quatro estações e o que muda no abastecimento e na fila em cada fase. |
 | 5:30–9:00 | 8 | Com o jogo já aberto no Mac, convidar alguém da turma, ouvir sua previsão, pressionar Enter e jogar os 90 segundos. No fechamento, comparar entregas, energia do painel e gasto na rede com a previsão. |
 | 9:00–10:00 | 9 | Comparar o resultado ao vivo com os números da partida de teste, identificada no slide. |
-| 10:00–12:00 | 10–11 | Apresentar os trabalhos futuros e concluir com a opinião da equipe sobre aplicação em sala e contribuição educativa para a meta 7.2. |
+| 10:00–12:00 | 10–12 | Carlson apresenta os trabalhos futuros. Letícia conclui com a aplicação em sala e a contribuição para a meta 7.2. Aos 11:45, Vitor mostra as fontes e os materiais e encerra. |
 
 O slide 12 reúne as referências, o relatório, o jogo e o repositório. Antes da apresentação, extraia o ZIP no Mac e deixe o aplicativo na tela inicial. Um representante da equipe entrega o PDF dos slides e o link do projeto pelo Classroom.
 

@@ -65,7 +65,18 @@ O teste na versão arm64 extraída do ZIP conferiu a pausa, o reinício e a expi
 - [ONU Brasil — ODS 7](https://brasil.un.org/pt-br/sdgs/7)
 - [EPE — Anuário Estatístico de Energia Elétrica 2026](https://dashboard.epe.gov.br/apps/anuario-livro/livro/pt/destaques.html)
 
-Para uma apresentação de 12 minutos, use 3 minutos nos slides 1 a 4 para contar de onde veio a ideia, relacioná-la à meta 7.2 e mostrar o caminho de uma entrega. Dedique 2 minutos ao custo por lote e às tecnologias nos slides 5 e 6. No slide 7, reserve 4 minutos para uma pessoa da turma atender pedidos. No slide 8, compare o ritmo das três fases por 1 minuto. Feche em 2 minutos com aplicação, avaliação e continuidade no slide 9. O slide 10 reúne as fontes.
+### Roteiro de 12 minutos
+
+| Tempo | Slides | Ação da equipe |
+|---|---|---|
+| 0:00–3:00 | 1–4 | Apresentar os indicadores do ODS 7, a feira de pescado, o público do ensino médio e o exemplo dos quatro blocos. |
+| 3:00–4:00 | 5 | Explicar por que escolhemos o Unity 3D e o C#. |
+| 4:00–5:30 | 6–7 | Mostrar as quatro estações e o que muda no abastecimento e na fila em cada fase. |
+| 5:30–9:00 | 8 | Com o jogo já aberto no Mac, convidar alguém da turma, ouvir sua previsão, pressionar Enter e jogar os 90 segundos. No fechamento, comparar entregas, energia do painel e gasto na rede com a previsão. |
+| 9:00–10:00 | 9 | Comparar o resultado ao vivo com os números da partida de teste, identificada no slide. |
+| 10:00–12:00 | 10–11 | Apresentar os trabalhos futuros e concluir com a opinião da equipe sobre aplicação em sala e contribuição educativa para a meta 7.2. |
+
+O slide 12 reúne as referências, o relatório, o jogo e o repositório. Antes da apresentação, extraia o ZIP no Mac e deixe o aplicativo na tela inicial. Um representante da equipe entrega o PDF dos slides e o link do projeto pelo Classroom.
 
 ## Créditos
 

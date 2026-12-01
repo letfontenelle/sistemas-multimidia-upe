@@ -37,7 +37,7 @@ public sealed class PierArt
 
     public void Make(FeiraGame game)
     {
-        var root=Group(null,"Mercado do Cais");var sea=Group(root,"Porto e embarcações");
+        var root=Group(null,"Mercado do Cais");game.harbor=root.gameObject.AddComponent<HarborCrowd>();var sea=Group(root,"Porto e embarcações");
         Box(sea,"Água",0,-1.17f,0,200,.22f,200,Sea);
         var rng=new System.Random(7);
         for(int i=0;i<170;i++)
@@ -56,11 +56,16 @@ public sealed class PierArt
             for(int j=-1;j<2;j++)Box(b,"Banco",0,.46f,j*.78f,1.01f,.11f,.22f,Wood);
             Box(b,"Remo",.7f,.5f,-.15f,.07f,.09f,2.2f,Sun).localRotation=Quaternion.Euler(0,-20,0);
             if(i==0)game.boat=b;
+            if(i==1)game.harbor.ferry=b;
         }
         var dock=Group(root,"Tablado");
         Box(dock,"Estrutura",0,-.40f,0,11.6f,.65f,7.9f,DarkWood);
         for(int i=0;i<25;i++) Box(dock,"Tábua",0,-.09f,-3.83f+i*.32f,11.7f,.17f,.309f,i%4==0?"D7A66C":i%3==0?"DEB480":"E6BF8D");
         for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j+=2)Post(dock,5.6f*i,3.7f*j,.82f);
+        // Front promenade provides separate space for the arriving queue.
+        Box(dock,"Passarela de desembarque",0,-.26f,-4.57f,11.58f,.40f,1.72f,DarkWood);
+        for(int k=0;k<34;k++)Box(dock,"Prancha da passarela",-5.57f+k*.338f,-.035f,-4.57f,.325f,.09f,1.70f,k%3==0?"CD9966":"D9AE7C");
+        Box(dock,"Rampa da lancha",-4.75f,-.16f,-5.45f,1.12f,.11f,.72f,Wood).localEulerAngles=new Vector3(-22,0,0);
         // Four stations surround a clear central aisle.
         game.stands=new Transform[4];game.stands[0]=Group(root,"01 • Máquina",-4.45f,0,.1f);
         var m=game.stands[0];Box(m,"Motor",0,.62f,0,1.8f,1.23f,1.8f,Blue);
@@ -80,7 +85,7 @@ public sealed class PierArt
         var fish=game.stands[2]=Group(root,"03 • Peixaria",4.45f,0,.1f);
         Box(fish,"Bancada",0,.56f,0,1.75f,1.11f,2.28f,Red);
         Box(fish,"Pedra",0,1.14f,0,1.89f,.13f,2.39f,White);
-        for(int j=0;j<3;j++)Fish(fish,-.12f,1.29f,-.65f+j*.63f,j%2==0?Blue:Mint);
+        for(int j=0;j<3;j++)Fish(fish,-.12f,1.29f,-.65f+j*.63f,j==0?Blue:j==1?Mint:Red);
         var counter=game.stands[3]=Group(root,"04 • Balcão",0,0,-3.02f);
         Box(counter,"Balcão de entrega",0,.43f,0,3.05f,.86f,1.07f,Sun);
         for(int i=0;i<8;i++)Box(counter,"Friso",-1.33f+i*.38f,.43f,-.55f,.10f,.75f,.05f,White);
@@ -114,7 +119,7 @@ public sealed class PierArt
             float a=i*Mathf.PI/6;var bead=Egg(dock,"Boia salva-vidas",-4.5f+Mathf.Cos(a)*.37f,.12f,-2.75f+Mathf.Sin(a)*.37f,.31f,.19f,.31f,(i/3)%2==0?Red:White);
         }
         game.avatar=Person(root,"Feirante",0,0,0,true);game.visitor=Person(root,"Freguês",1.1f,0,-3.71f,false);
-        game.visitor.localEulerAngles=new Vector3(0,180,0);
+        game.harbor.guest=game.visitor;game.visitor.localEulerAngles=new Vector3(0,180,0);
         game.heldIce=Box(game.avatar,"Gelo na mão",0,.83f,-.36f,.43f,.36f,.43f,Ice);
         game.heldBox=Group(game.avatar,"Pedido pronto",0,.82f,-.39f);Box(game.heldBox,"Caixa",0,0,0,.73f,.28f,.48f,Wood);Fish(game.heldBox,0,.20f,0,Blue,.51f);
         var lighting=Group(root,"Sol do cais");var sun=lighting.gameObject.AddComponent<Light>();

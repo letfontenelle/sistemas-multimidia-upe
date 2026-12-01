@@ -28,40 +28,63 @@ public sealed class FeiraReplay : MonoBehaviour
         while(!finished() && Time.realtimeSinceStartup<end)yield return null;
         Check(finished(),"Caminho para estação "+i);
     }
+    // Optional short in-game recording for the classroom demonstration.
+    IEnumerator RecordArrival()
+    {
+        string frames=Path.Combine(folder,"chegada");Directory.CreateDirectory(frames);
+        float start=Time.time;
+        for(int i=0;i<80;i++){
+            while(Time.time<start+i/10f)yield return null;
+            yield return new WaitForEndOfFrame();
+            var frame=ScreenCapture.CaptureScreenshotAsTexture();
+            File.WriteAllBytes(Path.Combine(frames,i.ToString("D3")+".jpg"),frame.EncodeToJPG(88));Destroy(frame);
+        }
+    }
     IEnumerator Start()
     {
         Application.runInBackground=true;Directory.CreateDirectory(folder);yield return new WaitForSeconds(.6f);
         yield return Photo("abertura");game.StartDay();game.Interact(0);Check(game.Day.Freezing==0,"alcance");
         game.Pause();float t=game.Day.Remaining;yield return new WaitForSeconds(.3f);Check(game.Day.Remaining==t,"pausa");game.Pause();
+        if(Array.IndexOf(Environment.GetCommandLineArgs(),"-gravar-chegada")>=0)StartCoroutine(RecordArrival());
         var d=game.Day;
-        for(int n=0;n<6;n++)
+        yield return Use(0,()=>d.Freezing>0);
+        while(d.Elapsed<2.6f)yield return null;
+        yield return Photo("barco");
+        yield return new WaitUntil(()=>d.Stock==2);
+        yield return Use(0,()=>d.Freezing>0);yield return new WaitUntil(()=>d.Stock==4 && d.Queue.Count==2);
+        yield return Photo("fila");
+        int checkedStages=0, species=0;
+        while(!d.Closed && d.Served<13)
         {
-            if(d.Stock==0)
-            {
-                yield return Use(0,()=>d.Freezing>0);if(n==0)yield return Photo("maquina");
-                yield return new WaitUntil(()=>d.Stock>0);
-                if(n==0){yield return Use(0,()=>d.Freezing>0);yield return new WaitUntil(()=>d.Stock==4);}
+            if(d.Stock==0){
+                yield return Use(0,()=>d.Freezing>0);
+                yield return new WaitUntil(()=>d.Stock>0 || d.Closed);
             }
+            while(d.Head==null && !d.Closed)yield return null;
+            if(d.Closed)break;
+            int before=d.Served;
             yield return Use(1,()=>d.Hands==Cargo.Ice);
-            yield return Use(2,()=>d.Hands==Cargo.Order);if(n==1)yield return Photo("embalagem");
-            yield return Use(3,()=>d.Served==n+1);
+            yield return Use(2,()=>game.ChoosingFish);
+            var order=d.Head;
+            if(before==0){
+                yield return Photo("especies");game.Choose(FishKind.Robalo);
+                yield return Use(3,()=>d.Wrong==1);
+                Check(d.Head==order && d.Served==0 && d.Hands==Cargo.Order,"peixe errado");
+                yield return Use(2,()=>game.ChoosingFish);
+            }
+            if(d.Stage==3 && (checkedStages&4)==0)yield return Photo("rush");
+            checkedStages |= 1<<(d.Stage-1);
+            species |= 1<<(int)d.Head.Fish;
+            game.Choose(d.Head.Fish);
+            yield return Use(3,()=>d.Served==before+1);
         }
-        Check(d.Closed && d.Served==6,"vitória");yield return Photo("resultado");
-        Debug.Log($"CAIS_PLAY_OK entregas={d.Served} pontos={d.Score} solar={d.Solar} rede={d.Grid} estrelas={d.Stars} restantes={d.Remaining:F1}");
-        game.StartDay(); d=game.Day;
-        Time.timeScale=8;yield return new WaitUntil(()=>d.Remaining<=29.5f);Time.timeScale=1;
-        for(int n=0;n<6;n++){
-            if(d.Stock==0){yield return Use(0,()=>d.Freezing>0);yield return new WaitUntil(()=>d.Stock>0);}
-            yield return Use(1,()=>d.Hands==Cargo.Ice);yield return Use(2,()=>d.Hands==Cargo.Order);yield return Use(3,()=>d.Served==n+1);
-        }
-        Check(d.Closed && d.Grid==6 && d.Served==6 && d.Solar==0,"estratégia tardia");
-        yield return Photo("tardia");
-        Debug.Log($"CAIS_TARDE_OK entregas={d.Served} pontos={d.Score} solar={d.Solar} rede={d.Grid} estrelas={d.Stars}");
-        game.StartDay();Check(game.Day.Served==0 && game.Day.Stock==0 && game.Day.Score==0,"reinício");
-        // Speed up the same runtime clock for the idle/timeout path.
-        Time.timeScale=8;
-        yield return new WaitUntil(()=>game.Day.Closed);
-        Time.timeScale=1;Check(game.Day.Missed>0 && game.Day.Served==0 && game.Day.Remaining==0,"expiração");
-        yield return Photo("tempo");Debug.Log("TEMPO_E_REINICIO_OK");Application.Quit(0);
+        Check(checkedStages==7 && species==7 && d.Served>=9,"progressão e variedade");
+        Time.timeScale=5;yield return new WaitUntil(()=>d.Closed);Time.timeScale=1;
+        yield return Photo("resultado");
+        Debug.Log($"PORTO_OK atendidos={d.Served} perdidos={d.Missed} erros={d.Wrong} solar={d.Solar} rede={d.Grid} pontos={d.Score} estrelas={d.Stars}");
+        game.StartDay();Check(game.Day.Head==null && game.Day.Served==0 && game.Day.Elapsed==0,"reinício");
+        Time.timeScale=8;yield return new WaitUntil(()=>game.Day.Closed);Time.timeScale=1;
+        Check(game.Day.Missed>0 && game.Day.Served==0,"fila ociosa");
+        Debug.Log("PORTO_PAUSA_REINICIO_TEMPO_OK");Application.Quit(0);
     }
 }

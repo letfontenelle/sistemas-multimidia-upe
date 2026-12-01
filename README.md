@@ -65,7 +65,7 @@ O teste na versão arm64 extraída do ZIP conferiu a pausa, o reinício e a expi
 - [ONU Brasil — ODS 7](https://brasil.un.org/pt-br/sdgs/7)
 - [EPE — Anuário Estatístico de Energia Elétrica 2026](https://dashboard.epe.gov.br/apps/anuario-livro/livro/pt/destaques.html)
 
-Para uma apresentação de 12 minutos, use 3 minutos para situar o problema, o público e o percurso nos slides 1 a 3. Dedique 2 minutos ao custo por lote e às tecnologias nos slides 4 e 5. No slide 6, reserve 4 minutos para uma pessoa da turma atender pedidos. No slide 7, compare o ritmo das três fases por 1 minuto. Feche em 2 minutos com aplicação, avaliação e continuidade. O slide 9 reúne as fontes.
+Para uma apresentação de 12 minutos, use 3 minutos nos slides 1 a 4 para contar de onde veio a ideia, relacioná-la à meta 7.2 e mostrar o caminho de uma entrega. Dedique 2 minutos ao custo por lote e às tecnologias nos slides 5 e 6. No slide 7, reserve 4 minutos para uma pessoa da turma atender pedidos. No slide 8, compare o ritmo das três fases por 1 minuto. Feche em 2 minutos com aplicação, avaliação e continuidade no slide 9. O slide 10 reúne as fontes.
 
 ## Créditos
 

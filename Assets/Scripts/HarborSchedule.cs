@@ -20,7 +20,7 @@ public static class HarborSchedule
 {
     public static readonly int[] Sailings={0,16,30,41,52,62,70,78};
     static readonly string[] Names={"Bia","Davi","Lia","Rui","Nina","Caio","Luzia","Ivo","Rosa","Gil","Ana","Téo"};
-    public static List<FishTicket> Manifest()
+    public static List<FishTicket> Manifest(bool practice=false)
     {
         var tickets=new List<FishTicket>();
         for(int trip=0;trip<Sailings.Length;trip++)
@@ -30,7 +30,7 @@ public static class HarborSchedule
             for(int seat=0;seat<people;seat++){
                 int id=tickets.Count;
                 var fish=(FishKind)(stage==0?id%2:(id+1)%3);
-                tickets.Add(new FishTicket(id,seat,trip,launch,stage==0?28:stage==1?23:18,Names[id%Names.Length],fish));
+                tickets.Add(new FishTicket(id,seat,trip,launch,(stage==0?28:stage==1?23:18)*(practice?2:1),Names[id%Names.Length],fish));
             }
         }
         return tickets;

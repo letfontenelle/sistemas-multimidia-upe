@@ -12,8 +12,8 @@ public static class FeiraBuild
     {
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene);
         var g=new GameObject("Câmera do cais");g.tag="MainCamera";var cam=g.AddComponent<Camera>();
-        cam.transform.position=new Vector3(3.1f,12.4f,-12.2f);
-        cam.transform.LookAt(new Vector3(0,.55f,-.63f));cam.orthographic=true;cam.orthographicSize=5.75f;
+        cam.transform.position=new Vector3(2.5f,16.7f,-13.4f);
+        cam.transform.LookAt(new Vector3(0,.45f,.98f));cam.orthographic=true;cam.orthographicSize=7.6f;
         cam.backgroundColor=new Color(.38f,.72f,.73f);cam.clearFlags=CameraClearFlags.SolidColor;
         g.AddComponent<AudioListener>();var controller=g.AddComponent<FeiraGame>();new PierArt().Make(controller);
         EditorSceneManager.SaveScene(scene,Scene);AssetDatabase.SaveAssets();
@@ -42,6 +42,35 @@ public static class FeiraBuild
         d.Tick(32);Expect(d.Stage==3 && d.Missed>0,"Pico e desistências");
         d.Tick(40);Expect(d.Closed && d.Remaining==0,"Encerramento");
         var star=new MarketDay();star.Tick(90);Expect(star.Stars==0,"Feira ociosa");
+        foreach(var f in new[]{FishKind.Sardinha,FishKind.Tainha,FishKind.Robalo}){
+            var fresh=new MarketDay();fresh.Pack(f);fresh.Tick(fresh.FreshLimit(f)-.1f);
+            Expect(fresh.Hands==Cargo.Fresh,"Pescado antes do prazo");
+            fresh.Pack(FishKind.Sardinha);fresh.Tick(.11f);
+            Expect(fresh.Hands==Cargo.Spoiled && fresh.SpoiledCount==1,"Vencimento sem renovar pela peixaria");
+            fresh.Use(Station.Cooler);fresh.Use(Station.Counter);
+            Expect(fresh.Served==0 && fresh.Hands==Cargo.Spoiled,"Recusa de pescado estragado");
+            fresh.Use(Station.Compost);Expect(fresh.Hands==Cargo.Empty,"Descarte libera as mãos");
+        }
+        var train=new MarketDay(true);
+        Expect(train.Passengers[0].Patience==56 && train.FreshLimit(FishKind.Robalo)==12,"Treino");
+        var energy=new MarketDay();energy.Eco=true;energy.Use(Station.Machine);energy.Tick(3);
+        Expect(energy.Stock==0 && energy.Freezing==3,"Tempo do Eco");
+        energy.Eco=false;energy.Tick(3);energy.Pack(FishKind.Robalo);energy.Use(Station.Cooler);
+        energy.Tick(60);Expect(energy.Hands==Cargo.Order && energy.SpoiledCount==0 && energy.HandlingBonus==45,"Resfriamento conserva a caixa");
+        energy.Use(Station.Machine);
+        Expect(energy.Batches==2 && energy.Solar==1 && energy.Grid==2 && energy.EnergySaved==1 && energy.MoneySaved==4,"Contabilidade: solar, eficiência, economia");
+        Expect(energy.History[0].Eco && !energy.History[1].Eco && energy.History[1].Time==66,"Histórico imutável");
+        foreach(var role in MarketLife.Roles)
+            if(role.Walking)Expect(PierMap.IsWalkable(role.Home) && PierMap.Route(role.Home,role.Other).Count>0,"Trajeto do figurante "+role.Name);
+        bool detour=false;
+        foreach(var from in PierMap.Stops)foreach(var to in PierMap.Stops){
+            var path=PierMap.Route(from,to);Expect(path.Count>0 && path[path.Count-1]==to,"Estações conectadas");
+            var last=from;foreach(var point in path){Expect(PierMap.Clear(last,point),"Segmento colide");last=point;}
+            detour|=path.Count>1;
+        }
+        var rack=PierMap.Cargo[1];var low=new Vector3(rack.center.x,0,rack.yMin-.8f);
+        Expect(detour && !PierMap.Clear(low,low+Vector3.forward*3) && PierMap.Slide(low,Vector3.forward*3)==low,"Colisão até em passo longo");
+        Debug.Log("MAPA_ENERGIA_FRESCOR_OK");
         Debug.Log("REGRAS_3D_OK");
     }
     [MenuItem("Feira/Gerar aplicativo macOS")]
@@ -49,7 +78,7 @@ public static class FeiraBuild
     {
         if(!File.Exists(Scene))Bake();
         EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};
-        PlayerSettings.bundleVersion="3.0.0";PlayerSettings.defaultScreenWidth=1280;PlayerSettings.defaultScreenHeight=720;
+        PlayerSettings.bundleVersion="4.0.0";PlayerSettings.defaultScreenWidth=1280;PlayerSettings.defaultScreenHeight=720;
         PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
         AssetDatabase.SaveAssets();Verify();Directory.CreateDirectory("Build");
         var r=BuildPipeline.BuildPlayer(new[]{Scene},"Build/Gelo de Feira.app",BuildTarget.StandaloneOSX,BuildOptions.None);

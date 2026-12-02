@@ -4,7 +4,7 @@ UPE · Sistemas Multimídia · 2 de dezembro de 2026 · 12 minutos
 
 Letícia Fontenelle apresenta o ODS e conduz a turma. Carlson Verçosa explica a tecnologia, marca o tempo e acompanha a energia. Vitor Roberto cuida do Mac e lê o placar.
 
-Antes de projetar, Letícia abre o PDF no slide 1. Vitor deixa o jogo para Mac na tela inicial e testa a troca de janela com ⌘ Tab. Carlson inicia o cronômetro quando Letícia começa a falar.
+Antes de projetar, Letícia abre o PDF no slide 1. Vitor deixa o jogo para Mac na seleção de modos e testa a troca de janela com ⌘ Tab. Carlson inicia o cronômetro quando Letícia começa a falar.
 
 Os horários marcam o tempo total de apresentação. As falas podem ser adaptadas no ensaio.
 
@@ -38,7 +38,7 @@ O segundo número fala da origem da energia. Em 2023, as renováveis representav
 
 **Letícia**
 
-A ideia veio de uma imagem comum na feira: o peixe exposto sobre o gelo. Para vender o peixe à tarde, a feirante pode fazer o gelo de manhã e guardá-lo na térmica. Foi essa possibilidade que a gente levou para um jogo de 90 segundos, pensado para estudantes do ensino médio. Quem joga cuida da banca e decide quando ligar a máquina. Vitor, o que essa escolha mudou no pedido da Bia?
+A ideia veio de uma imagem comum na feira: o peixe exposto sobre o gelo. Para vender o peixe à tarde, a feirante pode fazer o gelo de manhã e guardá-lo na térmica. Em Vila Nova do Amanã, no Amazonas, o Instituto Mamirauá testou máquinas de gelo movidas pelo sol. No nosso jogo, estudantes do ensino médio experimentam essa decisão em 90 segundos. Quem joga cuida da banca e decide quando ligar a máquina. Vitor, o que essa escolha mudou no pedido da Bia?
 
 *Na pergunta final, olhe para Vitor e avance o slide.*
 
@@ -48,11 +48,11 @@ A ideia veio de uma imagem comum na feira: o peixe exposto sobre o gelo. Para ve
 
 **Vitor**
 
-A Bia pediu sardinha. Quando fomos servir o peixe na partida de teste, já havia quatro blocos de gelo na térmica. Fizemos esses blocos no início do dia. As quatro unidades de energia vieram do painel da banca, então o gasto com a rede foi zero.
+A Bia pediu sardinha. Quando fomos servir o peixe na partida de teste, já havia quatro blocos de gelo na térmica. Fizemos um lote Eco e um Rápido na abertura. Os dois juntos usaram três unidades do painel da banca. A rede custou zero.
 
 **Vitor**
 
-Agora olhem a segunda linha. Se deixássemos os mesmos quatro blocos para o fim da tarde, a máquina usaria quatro unidades da rede. A dois reais por unidade, seriam oito reais no jogo. A quantidade de gelo e a energia necessária são iguais nos dois casos. O horário muda a fonte da eletricidade. Carlson, como a gente colocou essa decisão dentro do jogo?
+Agora olhem a segunda linha. Se deixássemos os mesmos quatro blocos para o fim da tarde, a máquina usaria três unidades da rede. A dois reais por unidade, seriam seis reais no jogo. A quantidade de gelo e a energia necessária são iguais nos dois casos. O horário muda a fonte da eletricidade. Carlson, como a gente colocou essa decisão dentro do jogo?
 
 *Indique a primeira linha como resultado observado e a segunda como alternativa calculada pelas regras.*
 
@@ -62,7 +62,7 @@ Agora olhem a segunda linha. Se deixássemos os mesmos quatro blocos para o fim 
 
 **Carlson**
 
-A gente escolheu o Unity porque precisava que tudo acontecesse no mesmo espaço. Reparem na imagem: da máquina dá para ver o barco atracando. Enquanto a feirante atravessa a banca, o cliente já está andando para a fila. A câmera inclinada deixa as quatro estações à vista, então dá para acompanhar o que está acontecendo mesmo longe do balcão.
+A gente escolheu o Unity porque precisava que tudo acontecesse no mesmo espaço. Reparem na imagem: da máquina dá para ver o barco atracando. Enquanto a feirante atravessa a banca, o cliente já está andando para a fila. Há gente comprando fruta, conversando e carregando caixas enquanto os passageiros formam a fila. A feirante precisa contornar o carrinho e as redes com o peixe na mão.
 
 **Carlson**
 
@@ -76,7 +76,7 @@ Usamos C# para coordenar os eventos. O relógio determina quanta energia o paine
 
 **Carlson**
 
-Vamos seguir o pedido da Bia. Primeiro, clico na placa da máquina para começar um lote. Saem dois blocos. Quando ficam prontos, vou à térmica e pego um. Na peixaria, escolho sardinha, que é o pedido dela. Por último, levo a caixa até o balcão. Se eu escolher o peixe errado, posso voltar à peixaria e trocar a espécie enquanto ela ainda espera. Para a nossa demonstração, basta clicar nas placas.
+Vamos seguir o pedido da Bia. Primeiro, clico na placa da máquina para começar um lote. Saem dois blocos. Quando ficam prontos, vou à térmica e pego um. Na peixaria, escolho sardinha, que é o pedido dela. Por último, levo a caixa até o balcão. Se eu escolher o peixe errado, posso voltar à peixaria e trocar a espécie enquanto ela ainda espera. Se eu pegar o peixe antes do gelo, aparece um prazo para refrigerar. O robalo estraga mais depressa. Cliquem nas placas para contornar as cargas.
 
 *No slide, percorra com o dedo ou ponteiro as estações 1, 2, 3 e 4 na ordem da entrega.*
 
@@ -86,11 +86,11 @@ Vamos seguir o pedido da Bia. Primeiro, clico na placa da máquina para começar
 
 **Carlson**
 
-O expediente tem três períodos de 30 segundos. Na abertura, o painel fornece toda a energia, e um lote custa zero na conta da rede. No meio da partida, ele fornece metade, e o lote custa dois reais. No fim da tarde, um lote novo custa quatro. É também quando chegam três pessoas por barco e cada cliente espera só 18 segundos.
+O expediente tem três períodos de 30 segundos. Vamos comparar o ciclo Rápido nas três fases. Na abertura, o painel cobre as duas unidades. No meio da partida, ele fornece metade, e o lote custa dois reais. No fim da tarde, um lote novo custa quatro. É também quando chegam três pessoas por barco e cada cliente espera só 18 segundos.
 
 **Carlson**
 
-Pode parecer uma boa ideia fazer todo o gelo de manhã, mas só cabem quatro blocos na térmica. A escolha é quanto produzir enquanto há espaço e sol. Letícia, vamos passar essa decisão para a turma?
+O ciclo Eco usa só uma unidade, mas demora o dobro. Cabem quatro blocos na térmica. A escolha é quanto produzir enquanto há espaço e sol. Letícia, vamos passar essa decisão para a turma?
 
 *Na última frase, Letícia projeta o slide 8. Vitor fica junto ao Mac.*
 
@@ -108,7 +108,7 @@ Pode parecer uma boa ideia fazer todo o gelo de manhã, mas só cabem quatro blo
 
 > “Eu ajudo com as placas. Basta clicar na estação e esperar a feirante chegar. Vamos seguir a escolha de vocês.”
 
-*Troque do PDF para o jogo já aberto. Vitor orienta quem está ao mouse e aperta Enter aos 6:15.*
+*Abra a janela do jogo. Inicie o Desafio aos 6:15.*
 
 ### 6:15–6:45 · Abertura · relógio do jogo de 90 a 60 s
 
@@ -118,7 +118,7 @@ Pode parecer uma boa ideia fazer todo o gelo de manhã, mas só cabem quatro blo
 
 ### 6:45–7:15 · Movimento · relógio de 60 a 30 s
 
-> Carlson: “Agora um lote novo usa uma unidade do painel e uma da rede. Reparem no gasto da próxima vez que a máquina ligar.”
+> Carlson: “Agora um lote Rápido usa uma unidade do painel e uma da rede. Reparem no gasto da próxima vez que a máquina ligar.”
 
 *Vitor acompanha os pedidos do primeiro cliente da fila. Letícia dá espaço para a turma observar o estoque e a conta.*
 
@@ -126,17 +126,17 @@ Pode parecer uma boa ideia fazer todo o gelo de manhã, mas só cabem quatro blo
 
 > Carlson: “Se ainda houver gelo na térmica, dá para servir alguém com o que já foi produzido. Se precisarmos de outro lote agora, quanto ele custa?”
 
-*Deixe alguém arriscar o valor. Vitor acompanha o estoque e a fila até o expediente fechar. Um lote novo custa R$ 4 nesta fase.*
+*Deixe alguém arriscar o valor. Vitor acompanha o estoque e a fila até o expediente fechar. Um lote Rápido custa R$ 4 e um Eco custa R$ 2 nesta fase.*
 
 ### 7:45–8:15 · Vitor · ler o placar ao vivo
 
 > “Nesta rodada fizemos ___ entregas. Vieram ___ unidades do painel e ___ da rede. O gasto foi de R$ ___.”
 
-*Leia os valores na tela, mesmo que a equipe fique abaixo da meta. Carlson anota os quatro números. Mantenha o placar aberto.*
+*Carlson anota os números reais. Vitor abre o painel com Tab e mostra o histórico e a economia do Eco.*
 
 ### 8:15–9:00 · Letícia · ouvir e voltar aos slides
 
-> “Se jogássemos outra vez com a mesma fila, que lote vocês mudariam de horário? Havia espaço na térmica naquele momento?”
+> “Quanto o ciclo Eco poupou em energia? E quanto economizamos na conta com o painel e o Eco juntos? Que lote vocês mudariam?”
 
 *Ouça uma resposta. Carlson relaciona a escolha a um lote observado. Aos 8:55, Vitor volta ao PDF. Aos 9:00, Letícia avança ao slide 9.*
 
@@ -150,11 +150,11 @@ Se o aplicativo falhar, Vitor tenta voltar à janela por até 15 segundos. Letí
 
 **Vitor**
 
-Este placar é da partida automatizada que usamos para testar o aplicativo no Mac. Foram 13 entregas e nenhuma desistência. No primeiro pedido, o teste levou robalo para Bia, que queria sardinha. O balcão recusou, trocamos o peixe e a entrega foi aceita.
+Este placar é da partida automatizada que usamos para testar o aplicativo no Mac. Foram 14 entregas. A meta era seis. No primeiro pedido, o teste levou robalo para Bia, que queria sardinha. O balcão recusou, trocamos o peixe e a entrega foi aceita.
 
 **Vitor**
 
-Nessa rodada, oito unidades vieram do painel e seis vieram da rede. São oito de um total de catorze, cerca de 57% de energia solar local. As seis unidades da rede custaram doze reais. Na rodada de agora, vimos [gasto ao vivo em reais]. Que momento da nossa partida ajuda a explicar esse valor?
+Nessa rodada, 7 unidades vieram do painel e 6 da rede. O gasto foi de 12 reais. O painel mostra a diferença entre pagar menos e consumir menos. O ciclo Eco reduziu o consumo em 1 unidade para a mesma quantidade de gelo. Na rodada de agora, vimos [gasto ao vivo em reais]. Que momento da nossa partida ajuda a explicar esse valor?
 
 *Carlson relembra em uma frase um lote observado ao vivo. Se foi preciso usar o vídeo, omitam a comparação com a rodada ao vivo. Vitor passa a palavra a Carlson.*
 
